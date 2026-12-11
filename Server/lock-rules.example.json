@@ -1,0 +1,12 @@
+{
+ "default": { "times": -1, "minutes": -1 },
+ "rules": [
+  { "names": ["Bilibili", "YouTube", "Instagram", "TikTok"], "times": 1, "minutes": 15 },
+  { "names": ["Some Game"], "times": 1, "minutes": 30 },
+  { "names": ["ChatGPT", "Gemini"], "times": 3, "minutes": 30 }
+ ],
+ "aliases": [
+  ["YouTube", "YT"],
+  ["ChatGPT", "GPT"]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "lock_app",
+  "description": "Lock apps on their phone and iPad. Anything on their list can be locked; whether to lock is your call. Locking by name locks the app on every device that has it. lock: the note is pushed to their phone with the lock; locking again renews it for two hours, and an unrenewed lock opens by itself after two hours. unlock: release it (the note is pushed too). When they tap \"ask to unlock\" you get a message: unlock to let them go, deny to keep it locked; no answer within ten minutes releases it automatically. They also have a limited emergency pass that does not ask you; you are told when they use it. status: the list, what is locked, and today's emergency passes.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": ["lock", "unlock", "deny", "status"],
+        "description": "lock / unlock / deny (keep it locked and cancel the ten-minute auto release) / status"
+      },
+      "app": {
+        "type": "string",
+        "description": "App name as they named it (see status) or its id. Required for lock / unlock / deny."
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 120,
+        "description": "The line pushed to their phone. Worth writing when you lock."
+      }
+    },
+    "required": ["action"]
+  }
+}
